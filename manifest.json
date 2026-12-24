@@ -1,0 +1,26 @@
+{
+  "name": "النماذج الاسترشادية الـ 15 — أ. خالد الحافظ",
+  "short_name": "النماذج الـ١٥",
+  "description": "النماذج الاسترشادية الـ 15 كاملة بالإجابات التفاعلية - الصف الثالث الإعدادي - إعداد أ. خالد الحافظ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1712",
+  "theme_color": "#0b1712",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
