@@ -394,7 +394,9 @@
       padding: 24px;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-    #appSplash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    #appSplash { animation: splashAutoHide 0.35s ease 1.1s forwards; }
+    #appSplash.hide { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+    @keyframes splashAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
     #appSplash img { width: 92px; height: 92px; border-radius: 22px; border: 2px solid #d4af37; margin-bottom: 14px; }
     #appSplash .sp-title { color: #d4af37; font-size: 1.25rem; font-weight: 900; margin-bottom: 6px; }
     #appSplash .sp-sub { color: #f4efe2; font-size: 0.95rem; font-weight: 700; }
@@ -502,17 +504,7 @@
       cur = i;
       showAll = false;
       updateAllBtnLabels();
-      window.addEventListener("load", () => {
-      setTimeout(() => {
-        const sp = document.getElementById("appSplash");
-        if (sp) sp.classList.add("hide");
-      }, 750);
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
-      }
-    });
-
-    renderTabs();
+      renderTabs();
       renderModel();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -685,12 +677,28 @@
       }
     });
 
-    if (localStorage.getItem(KEY_LOCK) === "1") {
-      document.getElementById("lockScreen").classList.add("active");
-    }
+    try {
+      if (localStorage.getItem(KEY_LOCK) === "1") {
+        document.getElementById("lockScreen").classList.add("active");
+      }
+    } catch (_) {}
 
     renderTabs();
     renderModel();
+
+    setTimeout(() => {
+      const sp = document.getElementById("appSplash");
+      if (sp) {
+        sp.classList.add("hide");
+        sp.style.display = "none";
+      }
+    }, 650);
+
+    try {
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>
